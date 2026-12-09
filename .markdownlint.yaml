@@ -1,0 +1,19 @@
+# Enable all default rules
+default: true
+
+# Disable line length limit (for long badge and stats widget URLs)
+MD013: false
+
+# Allow specific inline HTML elements used in the profile README
+MD033:
+  allowed_elements:
+    - p
+    - img
+    - sub
+    - br
+    - a
+    - b
+    - code
+
+# Do not require the first line to be a top-level heading (#)
+MD041: false

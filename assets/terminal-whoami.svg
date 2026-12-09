@@ -1,0 +1,219 @@
+<svg width="850" height="230" viewBox="0 0 850 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .window-bg {
+      fill: #0d1117;
+    }
+    .header-bg {
+      fill: #161b22;
+    }
+    .border-line {
+      stroke: #30363d;
+      stroke-width: 1.5;
+    }
+    .divider-line {
+      stroke: #30363d;
+      stroke-width: 1;
+    }
+    .title {
+      fill: #8b949e;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .term-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 14px;
+    }
+    .user {
+      fill: #3fb950;
+      font-weight: 700;
+    }
+    .sep {
+      fill: #8b949e;
+    }
+    .path {
+      fill: #58a6ff;
+      font-weight: 700;
+    }
+    .cmd {
+      fill: #f0f6fc;
+      font-weight: 700;
+    }
+    .arrow {
+      fill: #a371f7;
+      font-weight: 700;
+    }
+    .out-primary {
+      fill: #f0f6fc;
+      font-weight: 600;
+    }
+    .out-secondary {
+      fill: #8b949e;
+    }
+    .cursor {
+      fill: #58a6ff;
+    }
+
+    /* 8-second seamless loop */
+    /* Typing whoami from 6% to 20%, stays visible until 88%, resets cleanly at 94% */
+    .cmd-box {
+      animation: typeLoop 6s infinite;
+    }
+    @keyframes typeLoop {
+      0%, 5%   { width: 0px; }
+      7%       { width: 10px; }
+      9%       { width: 19px; }
+      11%      { width: 28px; }
+      13%      { width: 37px; }
+      15%      { width: 46px; }
+      17%, 88% { width: 65px; }
+      94%, 100%{ width: 0px; }
+    }
+
+    /* Cursor moves with typing or stays on final prompt */
+    .cursor-top {
+      animation: cursorTop 6s infinite;
+    }
+    @keyframes cursorTop {
+      0%, 4%   { opacity: 1; transform: translateX(0px); }
+      7%       { opacity: 1; transform: translateX(9px); }
+      9%       { opacity: 1; transform: translateX(18px); }
+      11%      { opacity: 1; transform: translateX(27px); }
+      13%      { opacity: 1; transform: translateX(36px); }
+      15%      { opacity: 1; transform: translateX(45px); }
+      17%, 22% { opacity: 1; transform: translateX(55px); }
+      23%, 93% { opacity: 0; transform: translateX(55px); }
+      94%, 100%{ opacity: 1; transform: translateX(0px); }
+    }
+
+    .line-1 {
+      animation: showLine1 6s infinite;
+    }
+    @keyframes showLine1 {
+      0%, 23%  { opacity: 0; }
+      26%, 88% { opacity: 1; }
+      93%, 100%{ opacity: 0; }
+    }
+
+    .line-2 {
+      animation: showLine2 6s infinite;
+    }
+    @keyframes showLine2 {
+      0%, 29%  { opacity: 0; }
+      32%, 88% { opacity: 1; }
+      93%, 100%{ opacity: 0; }
+    }
+
+    .line-3 {
+      animation: showLine3 6s infinite;
+    }
+    @keyframes showLine3 {
+      0%, 35%  { opacity: 0; }
+      38%, 88% { opacity: 1; }
+      93%, 100%{ opacity: 0; }
+    }
+
+    .line-4 {
+      animation: showLine4 6s infinite;
+    }
+    @keyframes showLine4 {
+      0%, 41%  { opacity: 0; }
+      44%, 88% { opacity: 1; }
+      93%, 100%{ opacity: 0; }
+    }
+
+    .prompt-bottom {
+      animation: showBottomPrompt 6s infinite;
+    }
+    @keyframes showBottomPrompt {
+      0%, 46%  { opacity: 0; }
+      49%, 88% { opacity: 1; }
+      93%, 100%{ opacity: 0; }
+    }
+
+    .cursor-blink {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="roundWindow">
+      <rect x="0" y="0" width="850" height="230" rx="12"/>
+    </clipPath>
+    <clipPath id="typingClip">
+      <rect class="cmd-box" x="218" y="48" width="0" height="26"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#roundWindow)">
+    <!-- Terminal Body -->
+    <rect x="0" y="0" width="850" height="230" class="window-bg"/>
+
+    <!-- Top Header -->
+    <rect x="0" y="0" width="850" height="38" class="header-bg"/>
+    <line x1="0" y1="38" x2="850" y2="38" class="divider-line"/>
+
+    <!-- Window Controls -->
+    <circle cx="22" cy="19" r="6" fill="#ff5f56"/>
+    <circle cx="42" cy="19" r="6" fill="#ffbd2e"/>
+    <circle cx="62" cy="19" r="6" fill="#27c93f"/>
+
+    <!-- Centered Title -->
+    <text x="425" y="24" text-anchor="middle" class="title">bash</text>
+
+    <!-- Prompt Line 1 -->
+    <text x="26" y="68" class="term-text">
+      <tspan class="user">dev@github</tspan><tspan class="sep">:</tspan><tspan class="path">~/playground</tspan><tspan class="sep">$ </tspan>
+    </text>
+
+    <!-- Typed Command -->
+    <g clip-path="url(#typingClip)">
+      <text x="220" y="68" class="term-text cmd">whoami</text>
+    </g>
+
+    <!-- Typing Cursor -->
+    <g class="cursor-top">
+      <rect x="220" y="54" width="8.5" height="17" rx="1.5" class="cursor"/>
+    </g>
+
+    <!-- Output Lines -->
+    <g class="line-1">
+      <text x="26" y="100" class="term-text">
+        <tspan class="arrow">&gt; </tspan><tspan class="out-primary">self-taught developer</tspan>
+      </text>
+    </g>
+
+    <g class="line-2">
+      <text x="26" y="124" class="term-text">
+        <tspan class="arrow">&gt; </tspan><tspan class="out-secondary">driven by curiosity and learning by building</tspan>
+      </text>
+    </g>
+
+    <g class="line-3">
+      <text x="26" y="148" class="term-text">
+        <tspan class="arrow">&gt; </tspan><tspan class="out-secondary">exploring low-level systems, compilers, backend &amp; web</tspan>
+      </text>
+    </g>
+
+    <g class="line-4">
+      <text x="26" y="172" class="term-text">
+        <tspan class="arrow">&gt; </tspan><tspan class="out-secondary">hands-on experience, trial and error, endless iteration</tspan>
+      </text>
+    </g>
+
+    <!-- Final Idle Prompt -->
+    <g class="prompt-bottom">
+      <text x="26" y="204" class="term-text">
+        <tspan class="user">dev@github</tspan><tspan class="sep">:</tspan><tspan class="path">~/playground</tspan><tspan class="sep">$ </tspan>
+      </text>
+      <rect x="220" y="190" width="8.5" height="17" rx="1.5" class="cursor cursor-blink"/>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Border -->
+  <rect x="0.75" y="0.75" width="848.5" height="228.5" rx="11.25" class="border-line"/>
+</svg>
